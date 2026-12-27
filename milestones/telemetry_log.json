@@ -1,0 +1,50 @@
+{
+  "task_id": "edgeguard-iiot-17231",
+  "generated_at_utc": "2026-12-27T13:27:30Z",
+  "phases": [
+    {
+      "phase_id": "P1_SPEC_AND_ARCHITECTURE",
+      "description": "Fetch order #17231 requirements, design 6+1 IIoT control plane & IEC 62443 security matrix",
+      "start_utc": "2026-12-27T13:09:27Z",
+      "end_utc": "2026-12-27T13:12:40Z",
+      "duration_sec": 193.0,
+      "wait_sec": 16.0,
+      "estimated_tokens": 14800
+    },
+    {
+      "phase_id": "P2_BASELINE_SOLUTION_VERIFIER_BUILD",
+      "description": "Author Harbor config, Dockerfile, deterministic seeder, vulnerable baseline, hardened reference patches, instruction.md, 16-test verifier, M1-M5 checkpoints, and 18-mutant suite",
+      "start_utc": "2026-12-27T13:12:40Z",
+      "end_utc": "2026-12-27T13:19:25Z",
+      "duration_sec": 405.0,
+      "wait_sec": 13.0,
+      "estimated_tokens": 48200
+    },
+    {
+      "phase_id": "P3_LOCAL_VERIFICATION_AND_18_MUTANTS",
+      "description": "Run baseline failure verification (14F/2P), M1-M5 checkpoints (5/5), solved verifier (16/16), and 18-mutant suite (18/18 KILLED in 47.33s)",
+      "start_utc": "2026-12-27T13:19:28Z",
+      "end_utc": "2026-12-27T13:20:30Z",
+      "duration_sec": 62.0,
+      "wait_sec": 62.0,
+      "estimated_tokens": 4100
+    },
+    {
+      "phase_id": "P4_ISOLATED_BLIND_MODEL_TRIAL",
+      "description": "Isolated subagent (gemini-4-neon-high) solves from instruction.md + baseline only; graded against unseen M1-M5 (5/5) and unseen 16-test verifier (16/16 PASS, reward=1)",
+      "start_utc": "2026-12-27T13:20:03Z",
+      "end_utc": "2026-12-27T13:26:52Z",
+      "duration_sec": 409.0,
+      "wait_sec": 377.0,
+      "actual_subagent_tokens": 105183,
+      "cached_tokens": 102564,
+      "new_tokens": 2619
+    }
+  ],
+  "totals": {
+    "total_wall_clock_sec": 1045.0,
+    "total_wait_sec": 468.0,
+    "blind_trial_tokens": 105183,
+    "authoring_and_verification_tokens_est": 67100
+  }
+}

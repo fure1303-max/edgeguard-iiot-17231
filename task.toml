@@ -1,0 +1,37 @@
+version = "1.0"
+
+[metadata]
+id = "edgeguard-iiot-17231"
+title = "EdgeGuard IIoT Gateway Security Hardening & IEC 62443 Compliance"
+domain = "industrial-iot-security"
+category = "security-hardening-and-compliance"
+difficulty = "hard"
+author = "AntigravityStudio"
+license = "MIT AND CC0-1.0"
+tags = [
+  "harbor",
+  "ultra-long-horizon",
+  "security-hardening",
+  "compliance",
+  "iec-62443",
+  "industrial-iot",
+  "ota-ed25519",
+  "path-traversal",
+  "command-injection",
+  "idor",
+  "audit-hash-chain",
+  "fastapi",
+  "sqlite-wal"
+]
+
+[verifier]
+timeout_sec = 600.0
+
+[agent]
+timeout_sec = 10800.0
+
+[environment]
+build_timeout_sec = 600.0
+cpus = 2
+memory_mb = 2048
+storage_mb = 4096

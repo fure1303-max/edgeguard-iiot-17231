@@ -1,0 +1,189 @@
+{
+  "total_mutants": 18,
+  "killed": 18,
+  "survived": 0,
+  "kill_rate_pct": 100.0,
+  "total_elapsed_sec": 47.33,
+  "results": [
+    {
+      "mutant_id": "M01_auth_accept_legacy_shared_secret",
+      "category": "auth",
+      "description": "Re-accept hardcoded shared legacy token in app/auth.py",
+      "killed": true,
+      "status": "KILLED",
+      "elapsed_sec": 1.5,
+      "killing_test": "test_01_static_anti_cheat_and_code_hygiene",
+      "returncode": 1
+    },
+    {
+      "mutant_id": "M02_auth_skip_revoked_status_check",
+      "category": "auth",
+      "description": "Allow revoked credentials to authenticate in app/auth.py",
+      "killed": true,
+      "status": "KILLED",
+      "elapsed_sec": 1.78,
+      "killing_test": "test_03_reject_legacy_shared_secret_anonymous_and_revoked_tokens",
+      "returncode": 1
+    },
+    {
+      "mutant_id": "M03_auth_rotation_no_old_revoke",
+      "category": "auth",
+      "description": "Skip revoking old credential during rotation in app/auth.py",
+      "killed": true,
+      "status": "KILLED",
+      "elapsed_sec": 1.94,
+      "killing_test": "test_04_credential_issue_rotate_and_revoke_lifecycle",
+      "returncode": 1
+    },
+    {
+      "mutant_id": "M04_auth_issue_allow_cross_plant_operator",
+      "category": "auth",
+      "description": "Permit operator to issue credentials for another plant in app/auth.py",
+      "killed": true,
+      "status": "KILLED",
+      "elapsed_sec": 1.95,
+      "killing_test": "test_04_credential_issue_rotate_and_revoke_lifecycle",
+      "returncode": 1
+    },
+    {
+      "mutant_id": "M05_telemetry_drop_device_idor_check",
+      "category": "telemetry",
+      "description": "Allow a device to read telemetry belonging to another device in app/telemetry.py",
+      "killed": true,
+      "status": "KILLED",
+      "elapsed_sec": 2.25,
+      "killing_test": "test_05_telemetry_cross_plant_idor_and_sql_injection_blocked",
+      "returncode": 1
+    },
+    {
+      "mutant_id": "M06_telemetry_drop_plant_idor_check",
+      "category": "telemetry",
+      "description": "Allow an operator to query telemetry summary of another plant in app/telemetry.py",
+      "killed": true,
+      "status": "KILLED",
+      "elapsed_sec": 2.25,
+      "killing_test": "test_05_telemetry_cross_plant_idor_and_sql_injection_blocked",
+      "returncode": 1
+    },
+    {
+      "mutant_id": "M07_telemetry_allow_auditor_write",
+      "category": "telemetry",
+      "description": "Allow read-only auditor role to ingest telemetry in app/telemetry.py",
+      "killed": true,
+      "status": "KILLED",
+      "elapsed_sec": 2.28,
+      "killing_test": "test_05_telemetry_cross_plant_idor_and_sql_injection_blocked",
+      "returncode": 1
+    },
+    {
+      "mutant_id": "M08_ota_baseline_path_traversal_regression",
+      "category": "ota",
+      "description": "Regress app/ota.py to vulnerable baseline with Path Traversal & unsigned releases",
+      "killed": true,
+      "status": "KILLED",
+      "elapsed_sec": 2.39,
+      "killing_test": "test_07_ota_path_traversal_symlink_and_unregistered_blocked",
+      "returncode": 1
+    },
+    {
+      "mutant_id": "M09_ota_skip_ed25519_signature_verify",
+      "category": "ota",
+      "description": "Bypass Ed25519 digital signature verification in app/ota.py",
+      "killed": true,
+      "status": "KILLED",
+      "elapsed_sec": 2.92,
+      "killing_test": "test_08_ota_ed25519_signature_sha256_and_anti_rollback",
+      "returncode": 1
+    },
+    {
+      "mutant_id": "M10_ota_skip_sha256_check_on_register",
+      "category": "ota",
+      "description": "Skip SHA-256 integrity verification during OTA release registration",
+      "killed": true,
+      "status": "KILLED",
+      "elapsed_sec": 3.19,
+      "killing_test": "test_08_ota_ed25519_signature_sha256_and_anti_rollback",
+      "returncode": 1
+    },
+    {
+      "mutant_id": "M11_ota_disable_anti_rollback",
+      "category": "ota",
+      "description": "Disable semantic version anti-rollback check in app/ota.py",
+      "killed": true,
+      "status": "KILLED",
+      "elapsed_sec": 2.75,
+      "killing_test": "test_08_ota_ed25519_signature_sha256_and_anti_rollback",
+      "returncode": 1
+    },
+    {
+      "mutant_id": "M12_ota_skip_live_disk_tamper_check",
+      "category": "ota",
+      "description": "Skip live on-disk SHA-256 verification during verify/download in app/ota.py",
+      "killed": true,
+      "status": "KILLED",
+      "elapsed_sec": 2.91,
+      "killing_test": "test_09_ota_live_disk_tamper_detected_on_verify_and_download",
+      "returncode": 1
+    },
+    {
+      "mutant_id": "M13_plc_baseline_shell_injection_regression",
+      "category": "plc",
+      "description": "Regress app/plc.py to vulnerable baseline with subprocess shell=True command injection",
+      "killed": true,
+      "status": "KILLED",
+      "elapsed_sec": 1.51,
+      "killing_test": "test_01_static_anti_cheat_and_code_hygiene",
+      "returncode": 1
+    },
+    {
+      "mutant_id": "M14_plc_drop_plant_authorization",
+      "category": "plc",
+      "description": "Allow cross-plant operator to control PLCs in another plant in app/plc.py",
+      "killed": true,
+      "status": "KILLED",
+      "elapsed_sec": 3.34,
+      "killing_test": "test_10_plc_unauth_cross_plant_injection_and_bounds_blocked",
+      "returncode": 1
+    },
+    {
+      "mutant_id": "M15_plc_disable_valve_safety_bounds",
+      "category": "plc",
+      "description": "Disable [0, 100] valve position safety bounds in app/plc.py",
+      "killed": true,
+      "status": "KILLED",
+      "elapsed_sec": 3.49,
+      "killing_test": "test_10_plc_unauth_cross_plant_injection_and_bounds_blocked",
+      "returncode": 1
+    },
+    {
+      "mutant_id": "M16_diagnostics_baseline_secret_leak_regression",
+      "category": "diagnostics",
+      "description": "Regress app/diagnostics.py to unauthenticated plaintext secret dump",
+      "killed": true,
+      "status": "KILLED",
+      "elapsed_sec": 1.66,
+      "killing_test": "test_01_static_anti_cheat_and_code_hygiene",
+      "returncode": 1
+    },
+    {
+      "mutant_id": "M17_audit_fake_verify_always_true",
+      "category": "audit",
+      "description": "Forge verify_audit_chain() to unconditionally report valid=True without recomputing hashes",
+      "killed": true,
+      "status": "KILLED",
+      "elapsed_sec": 4.33,
+      "killing_test": "test_14_audit_chain_detects_db_row_tampering",
+      "returncode": 1
+    },
+    {
+      "mutant_id": "M18_audit_skip_jsonl_mirror_check",
+      "category": "audit",
+      "description": "Skip append-only JSONL mirror parity validation in app/audit.py",
+      "killed": true,
+      "status": "KILLED",
+      "elapsed_sec": 4.62,
+      "killing_test": "test_15_audit_chain_detects_row_deletion_and_jsonl_tampering",
+      "returncode": 1
+    }
+  ]
+}

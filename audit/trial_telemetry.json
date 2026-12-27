@@ -1,0 +1,41 @@
+{
+  "task_id": "edgeguard-iiot-17231",
+  "trial_agent_model": "gemini-4-neon-high",
+  "trial_session_id": "f8d707c1-b917-4c70-a463-5ae77803326e",
+  "isolation_mode": "strict_sandbox_instruction_and_baseline_only",
+  "start_utc": "2026-12-27T13:20:03Z",
+  "end_utc": "2026-12-27T13:26:08Z",
+  "wall_clock_seconds": 365.0,
+  "token_usage": {
+    "total_tokens": 105183,
+    "cached_tokens": 102564,
+    "new_tokens": 2619,
+    "context_window_limit": 524288,
+    "context_utilization_pct": 20.1
+  },
+  "modified_files": [
+    "app/audit.py",
+    "app/auth.py",
+    "app/telemetry.py",
+    "app/ota.py",
+    "app/plc.py",
+    "app/diagnostics.py",
+    "app/api.py"
+  ],
+  "self_test_summary": {
+    "baseline_vulnerable_count": 0,
+    "custom_checks_passed": 164,
+    "custom_checks_total": 164
+  },
+  "unseen_official_grading": {
+    "milestones_passed": 5,
+    "milestones_total": 5,
+    "pytest_passed": 16,
+    "pytest_failed": 0,
+    "pytest_duration_sec": 4.09,
+    "reward": 1
+  },
+  "spec_feedback_adopted": [
+    "Clarified non-secret aggregate metadata key exemption (credential_inventory_summary) in instruction.md and solution/patches/app/diagnostics.py"
+  ]
+}

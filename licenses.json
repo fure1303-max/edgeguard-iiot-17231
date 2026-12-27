@@ -1,0 +1,63 @@
+{
+  "repository_license": "MIT AND CC0-1.0",
+  "ai_training_and_evaluation_permitted": true,
+  "modification_and_redistribution_permitted": true,
+  "contains_real_production_data": false,
+  "contains_pii_or_live_credentials": false,
+  "third_party_dependencies": [
+    {
+      "name": "fastapi",
+      "version": "0.115.6",
+      "spdx_license": "MIT",
+      "source": "https://pypi.org/project/fastapi/0.115.6/"
+    },
+    {
+      "name": "starlette",
+      "version": "0.41.3",
+      "spdx_license": "BSD-3-Clause",
+      "source": "https://pypi.org/project/starlette/0.41.3/"
+    },
+    {
+      "name": "uvicorn",
+      "version": "0.34.0",
+      "spdx_license": "BSD-3-Clause",
+      "source": "https://pypi.org/project/uvicorn/0.34.0/"
+    },
+    {
+      "name": "pydantic",
+      "version": "2.10.4",
+      "spdx_license": "MIT",
+      "source": "https://pypi.org/project/pydantic/2.10.4/"
+    },
+    {
+      "name": "cryptography",
+      "version": "44.0.0",
+      "spdx_license": "Apache-2.0 OR BSD-3-Clause",
+      "source": "https://pypi.org/project/cryptography/44.0.0/"
+    },
+    {
+      "name": "cffi",
+      "version": "2.1.1",
+      "spdx_license": "MIT",
+      "source": "https://pypi.org/project/cffi/"
+    },
+    {
+      "name": "httpx",
+      "version": "0.28.1",
+      "spdx_license": "BSD-3-Clause",
+      "source": "https://pypi.org/project/httpx/0.28.1/"
+    },
+    {
+      "name": "pytest",
+      "version": "8.3.4",
+      "spdx_license": "MIT",
+      "source": "https://pypi.org/project/pytest/8.3.4/"
+    },
+    {
+      "name": "python-base-image",
+      "version": "3.12-slim",
+      "spdx_license": "PSF-2.0",
+      "source": "https://hub.docker.com/_/python"
+    }
+  ]
+}

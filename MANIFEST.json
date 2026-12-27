@@ -1,0 +1,377 @@
+{
+  "schema_version": "2.0",
+  "generated_at": "2026-12-27T13:27:32.754Z",
+  "hash_algorithm": "sha256",
+  "line_ending_policy": "text-lf-normalized",
+  "metadata": {
+    "problem_id": 17231,
+    "order_code": "#08218",
+    "scenario": "B4 Security Hardening & Compliance (Industrial IoT)",
+    "project_slug": "edgeguard-iiot-17231"
+  },
+  "excludes": {
+    "dirs": [
+      ".cache",
+      ".git",
+      ".next",
+      ".nuxt",
+      ".parcel-cache",
+      ".pytest_cache",
+      ".tmp",
+      ".turbo",
+      ".venv",
+      ".vite",
+      "__pycache__",
+      "_selftest",
+      "build",
+      "coverage",
+      "dist",
+      "node_modules",
+      "temp",
+      "tmp",
+      "venv"
+    ],
+    "files": [
+      ".DS_Store",
+      "MANIFEST.json",
+      "Thumbs.db",
+      "desktop.ini"
+    ],
+    "custom": []
+  },
+  "file_count": 47,
+  "total_bytes": 236928,
+  "total_normalized_bytes": 236928,
+  "root_fingerprint": "654a34dbaa9ecf205a526a4a81ce798bcb72f17a21a4b6ec2edec9e246a95d63",
+  "files": [
+    {
+      "path": ".github/workflows/verify-harbor.yml",
+      "bytes": 3098,
+      "normalized_bytes": 3098,
+      "sha256": "0c71b0433033f35182325081f5e6ccad4f95a33071081051eb2d8cc560460181",
+      "mode": "text-lf"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 76,
+      "normalized_bytes": 76,
+      "sha256": "d72521b0518c9e1ac746dfec84c06a351449b18ef138fd57659501b402a8c112",
+      "mode": "text-lf"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1074,
+      "normalized_bytes": 1074,
+      "sha256": "266b57574d219799f386d599b42e12deec6fd522d563ee9fdd0ce1d5db094949",
+      "mode": "text-lf"
+    },
+    {
+      "path": "PROVENANCE_AND_LICENSE.md",
+      "bytes": 2251,
+      "normalized_bytes": 2251,
+      "sha256": "68e2c211042c74f92c871bf31893e718b8cb73efa707e3591b335e35850c6ef1",
+      "mode": "text-lf"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3808,
+      "normalized_bytes": 3808,
+      "sha256": "032139e540be637dd225ecb58098ee81d46a8d08fcf0eba958b4bb40179c12a9",
+      "mode": "text-lf"
+    },
+    {
+      "path": "audit/ANTI_CHEAT_AUDIT.md",
+      "bytes": 4485,
+      "normalized_bytes": 4485,
+      "sha256": "93bbde80fb96740ff889e7c5eaa03c6c4ac66254c870c368e676eae6982155b4",
+      "mode": "text-lf"
+    },
+    {
+      "path": "audit/MODEL_TRIAL_REPORT.md",
+      "bytes": 2689,
+      "normalized_bytes": 2689,
+      "sha256": "b8479d7b946bd0c5a138195e0336764af9b3477b210f273c587eaf985fb11e85",
+      "mode": "text-lf"
+    },
+    {
+      "path": "audit/trial_telemetry.json",
+      "bytes": 1170,
+      "normalized_bytes": 1170,
+      "sha256": "327aad9d41da6ab5a0230395e3db955e77c60cd089400cc8ed52da76648d3045",
+      "mode": "text-lf"
+    },
+    {
+      "path": "environment/Dockerfile",
+      "bytes": 953,
+      "normalized_bytes": 953,
+      "sha256": "5e2e02cc49c34d05740e6bcf1cbe0c9e848a99c228fbd6b4f8ef40adfa3be682",
+      "mode": "text-lf"
+    },
+    {
+      "path": "environment/workspace/app/__init__.py",
+      "bytes": 60,
+      "normalized_bytes": 60,
+      "sha256": "117189dd3ad458d9302f57cc765a4ccbec18e0a1e02771ce13a03634fb5bef2d",
+      "mode": "text-lf"
+    },
+    {
+      "path": "environment/workspace/app/api.py",
+      "bytes": 5879,
+      "normalized_bytes": 5879,
+      "sha256": "49bcdf48304b5da7343137466ca1ab0fe8c2253c74cab7b7f49bc724c6487106",
+      "mode": "text-lf"
+    },
+    {
+      "path": "environment/workspace/app/audit.py",
+      "bytes": 1949,
+      "normalized_bytes": 1949,
+      "sha256": "67e7ee23782b17335d13f5983c31713b3ff3ac1078b2ad065a1081894283739d",
+      "mode": "text-lf"
+    },
+    {
+      "path": "environment/workspace/app/auth.py",
+      "bytes": 3189,
+      "normalized_bytes": 3189,
+      "sha256": "b4e76852a4b5ab6f3d2acde6dcdd78ac5307752379e3968516dc12d9ab176110",
+      "mode": "text-lf"
+    },
+    {
+      "path": "environment/workspace/app/db.py",
+      "bytes": 4684,
+      "normalized_bytes": 4684,
+      "sha256": "dc46ba0acc18da93a7804131c0be3e23bce2be20bc639d7d3bd1c3508bd02bae",
+      "mode": "text-lf"
+    },
+    {
+      "path": "environment/workspace/app/diagnostics.py",
+      "bytes": 1911,
+      "normalized_bytes": 1911,
+      "sha256": "69a06b92f4c4d894c325be2222f3448a951677579dc487f0d5f1a0c99a819e4c",
+      "mode": "text-lf"
+    },
+    {
+      "path": "environment/workspace/app/models.py",
+      "bytes": 1050,
+      "normalized_bytes": 1050,
+      "sha256": "8e26def5cf6d922a0411abe15f6dd2ecc621ca0ebfa0e298394f7ae10788556c",
+      "mode": "text-lf"
+    },
+    {
+      "path": "environment/workspace/app/ota.py",
+      "bytes": 3330,
+      "normalized_bytes": 3330,
+      "sha256": "4b5168f621ea5f7fca1c2ae020d64e64fa55de3d8e6a63c9584b38e544a0e3ea",
+      "mode": "text-lf"
+    },
+    {
+      "path": "environment/workspace/app/plc.py",
+      "bytes": 3707,
+      "normalized_bytes": 3707,
+      "sha256": "1a5e7fca1f31b88dd008b65cf45857d36b1beb55e89fe5f2d9a15aa125427bb5",
+      "mode": "text-lf"
+    },
+    {
+      "path": "environment/workspace/app/telemetry.py",
+      "bytes": 2988,
+      "normalized_bytes": 2988,
+      "sha256": "ab0afdda2072fb92b6b760e703ae42b4addf49b19ffa86d51937a6a164bc0da1",
+      "mode": "text-lf"
+    },
+    {
+      "path": "environment/workspace/requirements.txt",
+      "bytes": 99,
+      "normalized_bytes": 99,
+      "sha256": "601a36dd5af9ae6bf25e0ea1c3e253093739717ddaa76355c4999d89608fca35",
+      "mode": "text-lf"
+    },
+    {
+      "path": "environment/workspace/scripts/security_baseline.py",
+      "bytes": 4501,
+      "normalized_bytes": 4501,
+      "sha256": "f005bbf215630886b63c62db21f0543ca5f2632def9246c92d71267d4d64920c",
+      "mode": "text-lf"
+    },
+    {
+      "path": "environment/workspace/scripts/seed_data.py",
+      "bytes": 13410,
+      "normalized_bytes": 13410,
+      "sha256": "00a03867f7a61c0d690e9baceace9cd31cc7d8ed3da7ec9d50dee0985635ebb5",
+      "mode": "text-lf"
+    },
+    {
+      "path": "instruction.md",
+      "bytes": 12887,
+      "normalized_bytes": 12887,
+      "sha256": "1acba0849940e97995430bdbd5afa78f2c97d805c6cee868c53860e88ffffeab",
+      "mode": "text-lf"
+    },
+    {
+      "path": "licenses.json",
+      "bytes": 1701,
+      "normalized_bytes": 1701,
+      "sha256": "d12add3a5411665defca8523c2bae2dfa2dc9f5c98db0393d830ba625bc0e9d1",
+      "mode": "text-lf"
+    },
+    {
+      "path": "milestones/MILESTONES.md",
+      "bytes": 2342,
+      "normalized_bytes": 2342,
+      "sha256": "b482ea7510bbb3220d291bfb36b9221933c6982dfc01ebed73901a6a9ffc4dcb",
+      "mode": "text-lf"
+    },
+    {
+      "path": "milestones/checkpoints/check_m1.py",
+      "bytes": 3385,
+      "normalized_bytes": 3385,
+      "sha256": "d1e391e48e96f672d3c6bef3af0f3641322a09698f8a706ced3f3558e531fa11",
+      "mode": "text-lf"
+    },
+    {
+      "path": "milestones/checkpoints/check_m2.py",
+      "bytes": 3158,
+      "normalized_bytes": 3158,
+      "sha256": "060ad4d2378277f7c3aaf3b56d2547d650f66462de0ba4d625d7da9f204b2cfa",
+      "mode": "text-lf"
+    },
+    {
+      "path": "milestones/checkpoints/check_m3.py",
+      "bytes": 2768,
+      "normalized_bytes": 2768,
+      "sha256": "95ddb28b22e4b5187863b04bb6b807dadf41f75c6932547ec34822f694de75ae",
+      "mode": "text-lf"
+    },
+    {
+      "path": "milestones/checkpoints/check_m4.py",
+      "bytes": 3869,
+      "normalized_bytes": 3869,
+      "sha256": "c28db2d1ce5d8507bd024aed0ccb5c614ae482133c143e345205dc09e47db315",
+      "mode": "text-lf"
+    },
+    {
+      "path": "milestones/checkpoints/check_m5.py",
+      "bytes": 2846,
+      "normalized_bytes": 2846,
+      "sha256": "e3851659a26cb7aef480c42f91443ae500d2e25296fd283cbe2e810c82c99672",
+      "mode": "text-lf"
+    },
+    {
+      "path": "milestones/dependency_graph.json",
+      "bytes": 4831,
+      "normalized_bytes": 4831,
+      "sha256": "98b24998f21ef416a9d2febb4101536c6c7adf7607e47902d53ceeb709d80009",
+      "mode": "text-lf"
+    },
+    {
+      "path": "milestones/telemetry_log.json",
+      "bytes": 1948,
+      "normalized_bytes": 1948,
+      "sha256": "4e58e1f114fbd3e36cd164223271c78d2883e9907a229a3e518c77065e877195",
+      "mode": "text-lf"
+    },
+    {
+      "path": "mutations/MUTATION_REPORT.md",
+      "bytes": 4400,
+      "normalized_bytes": 4400,
+      "sha256": "5b69e1e582f4c6e935b09b8b58139fa698f1ec97344e50129a41bf963e160a36",
+      "mode": "text-lf"
+    },
+    {
+      "path": "mutations/mutation_results.json",
+      "bytes": 6799,
+      "normalized_bytes": 6799,
+      "sha256": "fdc67186173fd23e8cf836d66bf87956350b5206f833a3fe22441c71bedba79a",
+      "mode": "text-lf"
+    },
+    {
+      "path": "mutations/run_mutations.py",
+      "bytes": 12575,
+      "normalized_bytes": 12575,
+      "sha256": "e0f07e0b6779c0bb01665f8cb38962979a0c9042ed09bc76b750dace262c8cbc",
+      "mode": "text-lf"
+    },
+    {
+      "path": "scripts/verify_manifest.mjs",
+      "bytes": 4292,
+      "normalized_bytes": 4292,
+      "sha256": "87728149d930e77f1667495e55d2c5cc03c3b13e3fb86a82a0b3c795717a56bc",
+      "mode": "text-lf"
+    },
+    {
+      "path": "solution/patches/app/api.py",
+      "bytes": 6028,
+      "normalized_bytes": 6028,
+      "sha256": "1ab21d099958b9c83bc3fac247e9ecd0d64461a33159de658ce8d32c0e96fa7c",
+      "mode": "text-lf"
+    },
+    {
+      "path": "solution/patches/app/audit.py",
+      "bytes": 10201,
+      "normalized_bytes": 10201,
+      "sha256": "084aad0f66cb5e07ea8345bf4f01bd17c6a4b603f66ca92ba2ebb70bd3a0c419",
+      "mode": "text-lf"
+    },
+    {
+      "path": "solution/patches/app/auth.py",
+      "bytes": 13804,
+      "normalized_bytes": 13804,
+      "sha256": "acde9cd3ce7b03a064688685e684095ded1001235f4dda8c85deccde74dca537",
+      "mode": "text-lf"
+    },
+    {
+      "path": "solution/patches/app/diagnostics.py",
+      "bytes": 4664,
+      "normalized_bytes": 4664,
+      "sha256": "a5715c8a7c7fe34692e0b417438dc505a5be72e489a67d0a37e3801a08bb2e41",
+      "mode": "text-lf"
+    },
+    {
+      "path": "solution/patches/app/ota.py",
+      "bytes": 14201,
+      "normalized_bytes": 14201,
+      "sha256": "8ef4fb6b0aee4b125d2e02aab89da2c960b455f78756cd3f16d4bc8788e2bafe",
+      "mode": "text-lf"
+    },
+    {
+      "path": "solution/patches/app/plc.py",
+      "bytes": 11141,
+      "normalized_bytes": 11141,
+      "sha256": "c3b99060f555918f17785f47da15b3e1c5e7c423733a10f8fbe506b75f63c109",
+      "mode": "text-lf"
+    },
+    {
+      "path": "solution/patches/app/telemetry.py",
+      "bytes": 7352,
+      "normalized_bytes": 7352,
+      "sha256": "8238b0cecfe4e4a76d9f7c654f27317e23b5efdf33221680959e2d9366310f9b",
+      "mode": "text-lf"
+    },
+    {
+      "path": "solution/solve.sh",
+      "bytes": 957,
+      "normalized_bytes": 957,
+      "sha256": "d9071bbd18262fbda87f4f7d24426284c5c85e46bb3d63fe101279bb7939e6b9",
+      "mode": "text-lf"
+    },
+    {
+      "path": "task.toml",
+      "bytes": 680,
+      "normalized_bytes": 680,
+      "sha256": "09029c0d01b576f7ca0360e7b1ed005642eb1a18ecbf1967a7177da69afd7baa",
+      "mode": "text-lf"
+    },
+    {
+      "path": "tests/test.sh",
+      "bytes": 604,
+      "normalized_bytes": 604,
+      "sha256": "d4358b69a02941acb29de707f9a7e9987a886d58e2ab9342f5b9e5c280b33a08",
+      "mode": "text-lf"
+    },
+    {
+      "path": "tests/test_outputs.py",
+      "bytes": 33134,
+      "normalized_bytes": 33134,
+      "sha256": "875a3b3a95f18f972d8aba4fc9e0c80f201fa22e9c8ae3874d925de16cab33a0",
+      "mode": "text-lf"
+    }
+  ]
+}

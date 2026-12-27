@@ -1,0 +1,94 @@
+{
+  "task_id": "edgeguard-iiot-17231",
+  "title": "EdgeGuard IIoT Gateway Security Hardening & IEC 62443 Compliance",
+  "critical_path": ["M1", "M2", "M4", "M5"],
+  "milestones": [
+    {
+      "id": "M1",
+      "name": "Per-Device Authentication, Rotation & Revocation",
+      "modules": ["app/auth.py", "app/db.py"],
+      "iec_62443_controls": ["CR-1.1", "CR-1.5", "CR-1.9"],
+      "depends_on": [],
+      "estimated_hours": 1.5,
+      "checkpoint": "milestones/checkpoints/check_m1.py",
+      "acceptance_assertions": [
+        "Legacy hardcoded shared secret returns 401",
+        "Pre-revoked and malformed tokens return 401",
+        "Per-device SHA-256 hashed credentials authenticate with exact plant_id & role",
+        "Rotation atomically revokes prior credential and activates fresh high-entropy token",
+        "Immediate revocation blocks subsequent requests with 401"
+      ]
+    },
+    {
+      "id": "M2",
+      "name": "Tamper-Evident Security Audit Chain & Sanitized Diagnostics",
+      "modules": ["app/audit.py", "app/diagnostics.py", "app/api.py"],
+      "iec_62443_controls": ["SR-2.8", "SR-2.10", "SR-4.1"],
+      "depends_on": ["M1"],
+      "estimated_hours": 2.0,
+      "checkpoint": "milestones/checkpoints/check_m2.py",
+      "acceptance_assertions": [
+        "SHA-256 hash chain links every security event from genesis seq_id=1",
+        "Append-only JSONL mirror stays consistent with SQLite security_audit_log",
+        "Live DB modification or row deletion detected with exact first_corrupted_seq_id",
+        "Diagnostics bundle restricted to auditor/admin and contains zero plaintext secrets or hashes"
+      ]
+    },
+    {
+      "id": "M3",
+      "name": "Cross-Plant Telemetry ABAC & Parameterized SQL",
+      "modules": ["app/telemetry.py"],
+      "iec_62443_controls": ["SR-2.1"],
+      "depends_on": ["M1", "M2"],
+      "estimated_hours": 1.5,
+      "checkpoint": "milestones/checkpoints/check_m3.py",
+      "acceptance_assertions": [
+        "Cross-device and cross-plant reads/writes blocked with 403 and logged as IDOR_VIOLATION",
+        "SQL injection payloads in device_id neutralized via parameterized queries",
+        "Legitimate device ingest/read, same-plant operator summary, and global auditor reads succeed"
+      ]
+    },
+    {
+      "id": "M4",
+      "name": "OTA Ed25519 Signature, SHA-256 Integrity, Anti-Rollback & Path Traversal Defense",
+      "modules": ["app/ota.py"],
+      "iec_62443_controls": ["CR-3.4", "CR-3.14"],
+      "depends_on": ["M1", "M2"],
+      "estimated_hours": 2.5,
+      "checkpoint": "milestones/checkpoints/check_m4.py",
+      "acceptance_assertions": [
+        "Path traversal and symlink escape attempts blocked with 400/403 and logged",
+        "Forged Ed25519 signatures, SHA-256 mismatches, and version rollbacks rejected",
+        "Live on-disk firmware byte tampering detected at verify and download time (409)",
+        "Legitimate signed upgrades register, verify, and download byte-exact binaries"
+      ]
+    },
+    {
+      "id": "M5",
+      "name": "PLC Allowlist Execution Engine & End-to-End Compliance Gate",
+      "modules": ["app/plc.py", "app/api.py"],
+      "iec_62443_controls": ["SR-3.5"],
+      "depends_on": ["M1", "M2", "M3", "M4"],
+      "estimated_hours": 2.0,
+      "checkpoint": "milestones/checkpoints/check_m5.py",
+      "acceptance_assertions": [
+        "Zero subprocess/shell=True/os.system/eval/exec anywhere under app/",
+        "Unauthenticated, non-operator, and cross-plant PLC control blocked (401/403)",
+        "Command injection and out-of-bounds physical parameters rejected (422)",
+        "Legitimate valve/pump/register/E-STOP/reset commands persist state and audit cleanly",
+        "Baseline security scanner reports 0/5 vulnerabilities"
+      ]
+    }
+  ],
+  "edges": [
+    {"from": "M1", "to": "M2", "reason": "Audit & diagnostics RBAC depend on verified Principal identities"},
+    {"from": "M1", "to": "M3", "reason": "Telemetry plant/device ABAC depends on authenticated Principal"},
+    {"from": "M2", "to": "M3", "reason": "IDOR violations must emit hash-chained security audit events"},
+    {"from": "M1", "to": "M4", "reason": "OTA registration & download enforce role-based authentication"},
+    {"from": "M2", "to": "M4", "reason": "OTA signature/rollback/traversal blocks emit hash-chained audit events"},
+    {"from": "M1", "to": "M5", "reason": "PLC command dispatch enforces operator/admin plant-scoped auth"},
+    {"from": "M2", "to": "M5", "reason": "PLC injection blocks and executions emit hash-chained audit events"},
+    {"from": "M3", "to": "M5", "reason": "End-to-end compliance gate verifies telemetry isolation alongside PLC control"},
+    {"from": "M4", "to": "M5", "reason": "End-to-end compliance gate verifies zero-vulnerability baseline scan across all 5 domains"}
+  ]
+}

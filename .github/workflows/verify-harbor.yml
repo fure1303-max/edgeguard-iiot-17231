@@ -1,0 +1,78 @@
+name: Verify Harbor Task Environment (Docker)
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  harbor-docker-verification:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify MANIFEST.json integrity
+        run: node scripts/verify_manifest.mjs
+
+      - name: Build Harbor Docker image (Deterministic seed + non-destructive baseline security scan)
+        run: |
+          docker build -t edgeguard-harbor:17231 -f environment/Dockerfile environment
+          docker run --rm edgeguard-harbor:17231 cat /workspace/data/baseline_security_scan.json
+
+      - name: AC2-A Verify Empty Submission FAILS (reward=0) inside clean Docker container
+        run: |
+          set +e
+          docker run --rm \
+            -v "${{ github.workspace }}/tests:/tests:ro" \
+            edgeguard-harbor:17231 \
+            bash -lc 'bash /tests/test.sh; RC=$?; echo "REWARD=$(cat /logs/verifier/reward.txt)"; exit $RC'
+          STATUS=$?
+          set -e
+          echo "Empty submission exit status: ${STATUS}"
+          if [ "${STATUS}" -eq 0 ]; then
+            echo "ERROR: Empty submission unexpectedly passed!"
+            exit 1
+          fi
+          echo "PASS: Empty submission cleanly failed with reward=0."
+
+      - name: AC2-B & AC4 Verify Reference Solution PASSES (16/16, reward=1) + M1-M5 Checkpoints in Docker
+        run: |
+          docker run --rm \
+            -v "${{ github.workspace }}/solution:/solution:ro" \
+            -v "${{ github.workspace }}/tests:/tests:ro" \
+            -v "${{ github.workspace }}/milestones:/milestones:ro" \
+            edgeguard-harbor:17231 \
+            bash -lc '
+              set -euo pipefail
+              bash /solution/solve.sh
+              python /workspace/scripts/security_baseline.py --data-dir /workspace/data
+              for i in 1 2 3 4 5; do
+                echo "=== Milestone Checkpoint M${i} ==="
+                python /milestones/checkpoints/check_m${i}.py
+              done
+              bash /tests/test.sh
+              echo "FINAL_REWARD=$(cat /logs/verifier/reward.txt)"
+              test "$(cat /logs/verifier/reward.txt)" = "1"
+            '
+
+      - name: AC3 Run 18-Mutant Mutation Testing Suite inside Docker (Require 100% Kill Rate)
+        run: |
+          docker run --rm \
+            -v "${{ github.workspace }}/solution:/solution:ro" \
+            -v "${{ github.workspace }}/tests:/tests:ro" \
+            -v "${{ github.workspace }}/mutations:/mutations:ro" \
+            -v "${{ github.workspace }}/environment/workspace:/baseline_workspace:ro" \
+            edgeguard-harbor:17231 \
+            bash -lc '
+              set -euo pipefail
+              bash /solution/solve.sh
+              python /mutations/run_mutations.py \
+                --solved-workspace /workspace \
+                --baseline-workspace /baseline_workspace \
+                --test-file /tests/test_outputs.py \
+                --output-json /tmp/mutation_results.json \
+                --python python
+            '
