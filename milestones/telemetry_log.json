@@ -1,9 +1,29 @@
 {
+  "schema_version": "1.1",
   "task_id": "edgeguard-iiot-17231",
   "generated_at_utc": "2026-12-27T13:27:30Z",
+  "reconciled_at_utc": "2027-01-01T07:12:00Z",
+  "accounting_methodology": {
+    "measured_vs_estimated_rule": "All phase timestamps, durations, wait breakdowns, and blind-trial tokens are `measured` from immutable UTC logs. Authoring phase token counts (P1-P3) and `human_effort_estimate_hours` (9.5h) are explicitly labeled `estimate_only`.",
+    "parallel_wait_rule": "Concurrent tool calls within a turn are merged by non-overlapping wall-clock interval union (never summed). Where LLM streaming of sibling write_file calls overlapped a parallel tool step (Turns 3 & 4), both the raw non-overlapping step union and strictly blocking post-stream wait are reported.",
+    "reconciliation_of_44s_delta": "Previous v1 telemetry_log.json P4 ended at 13:26:52Z (409.0s, wait_sec=377.0s) because it combined the 365.0s active trial (13:20:03Z..13:26:08Z) with +21.0s subagent report generation (13:26:08Z..13:26:29Z), +11.0s orchestrator dispatch (13:26:29Z..13:26:40Z), and +12.0s external unseen grading task-281 (13:26:40Z..13:26:52Z), and mistakenly summed 365+12=377s as orchestrator wait. Below, model execution, in-trial tool/test wait, report delivery, dispatch, and external grading are strictly separated."
+  },
+  "human_effort_estimate_hours": {
+    "basis": "estimate_only",
+    "total_hours": 9.5,
+    "by_milestone": {
+      "M1": 1.5,
+      "M2": 2.0,
+      "M3": 1.5,
+      "M4": 2.5,
+      "M5": 2.0
+    },
+    "note": "Senior OT/IIoT security engineer effort estimate across IEC 62443 controls M1-M5; distinct from measured 365.0s frontier-AI blind trial runtime."
+  },
   "phases": [
     {
       "phase_id": "P1_SPEC_AND_ARCHITECTURE",
+      "data_basis": "measured_timing_estimated_tokens",
       "description": "Fetch order #17231 requirements, design 6+1 IIoT control plane & IEC 62443 security matrix",
       "start_utc": "2026-12-27T13:09:27Z",
       "end_utc": "2026-12-27T13:12:40Z",
@@ -13,6 +33,7 @@
     },
     {
       "phase_id": "P2_BASELINE_SOLUTION_VERIFIER_BUILD",
+      "data_basis": "measured_timing_estimated_tokens",
       "description": "Author Harbor config, Dockerfile, deterministic seeder, vulnerable baseline, hardened reference patches, instruction.md, 16-test verifier, M1-M5 checkpoints, and 18-mutant suite",
       "start_utc": "2026-12-27T13:12:40Z",
       "end_utc": "2026-12-27T13:19:25Z",
@@ -22,6 +43,7 @@
     },
     {
       "phase_id": "P3_LOCAL_VERIFICATION_AND_18_MUTANTS",
+      "data_basis": "measured_timing_estimated_tokens",
       "description": "Run baseline failure verification (14F/2P), M1-M5 checkpoints (5/5), solved verifier (16/16), and 18-mutant suite (18/18 KILLED in 47.33s)",
       "start_utc": "2026-12-27T13:19:28Z",
       "end_utc": "2026-12-27T13:20:30Z",
@@ -31,19 +53,59 @@
     },
     {
       "phase_id": "P4_ISOLATED_BLIND_MODEL_TRIAL",
-      "description": "Isolated subagent (gemini-4-neon-high) solves from instruction.md + baseline only; graded against unseen M1-M5 (5/5) and unseen 16-test verifier (16/16 PASS, reward=1)",
-      "start_utc": "2026-12-27T13:20:03Z",
-      "end_utc": "2026-12-27T13:26:52Z",
-      "duration_sec": 409.0,
-      "wait_sec": 377.0,
+      "data_basis": "measured",
+      "subagent_conversation_id": "f8d707c1-b917-4c70-a463-5ae77803326e",
+      "model": "gemini-4-neon-high",
+      "description": "Isolated subagent solves from instruction.md + seeded baseline only (zero access to solution/, tests/, milestones/, mutations/)",
+      "active_solve_start_utc": "2026-12-27T13:20:03Z",
+      "active_solve_end_utc": "2026-12-27T13:26:08Z",
+      "active_solve_wall_clock_sec": 365.0,
+      "active_solve_strictly_blocking_wait_sec": 19.0,
+      "active_solve_standalone_cmd_wait_sec": 12.0,
+      "active_solve_blocking_file_io_sec": 7.0,
+      "active_solve_concurrent_stream_and_tool_overlap_sec": 143.0,
+      "active_solve_raw_non_overlapping_tool_union_sec": 162.0,
+      "active_solve_pure_pre_tool_llm_sec": 203.0,
+      "active_solve_total_llm_incl_streaming_sec": 346.0,
+      "full_session_start_utc": "2026-12-27T13:19:54Z",
+      "full_session_end_utc": "2026-12-27T13:26:29Z",
+      "full_session_wall_clock_sec": 395.0,
+      "pre_active_init_sec": 9.0,
+      "post_active_report_and_send_sec": 21.0,
       "actual_subagent_tokens": 105183,
       "cached_tokens": 102564,
-      "new_tokens": 2619
+      "new_tokens": 2619,
+      "cumulative_input_tokens": 109290,
+      "cumulative_cache_read_tokens": 596567,
+      "cumulative_output_tokens": 59495,
+      "planner_turns": 9,
+      "tool_calls": 28
+    },
+    {
+      "phase_id": "P5_POST_TRIAL_UNSEEN_GRADING",
+      "data_basis": "measured",
+      "orchestrator_task_id": "task-281",
+      "description": "Orchestrator dispatches and runs unseen M1-M5 checkpoints (5/5 PASS) and unseen 16-test verifier (16 passed in 4.09s, reward=1) against trial workspace",
+      "dispatch_start_utc": "2026-12-27T13:26:29Z",
+      "grading_start_utc": "2026-12-27T13:26:40Z",
+      "grading_end_utc": "2026-12-27T13:26:52Z",
+      "dispatch_gap_sec": 11.0,
+      "grading_exec_wait_sec": 12.0,
+      "pytest_duration_sec": 4.09,
+      "tokens_used": 0
     }
   ],
   "totals": {
-    "total_wall_clock_sec": 1045.0,
-    "total_wait_sec": 468.0,
+    "authoring_and_trial_end_to_end_span_sec": 1045.0,
+    "span_start_utc": "2026-12-27T13:09:27Z",
+    "span_end_utc": "2026-12-27T13:26:52Z",
+    "note_on_parallel_overlap": "P3 (13:19:28Z..13:20:30Z) overlapped chronologically with P4 initialization (13:19:54Z..13:20:30Z); overlapping durations are not summed into wall-clock span.",
+    "p4_plus_p5_from_132003_to_132652_sec": 409.0,
+    "p4_plus_p5_44s_delta_breakdown_sec": {
+      "subagent_report_and_send_132608_to_132629": 21.0,
+      "orchestrator_dispatch_132629_to_132640": 11.0,
+      "unseen_grading_task281_132640_to_132652": 12.0
+    },
     "blind_trial_tokens": 105183,
     "authoring_and_verification_tokens_est": 67100
   }
