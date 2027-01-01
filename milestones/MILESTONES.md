@@ -70,3 +70,16 @@ python /milestones/checkpoints/check_m3.py
 python /milestones/checkpoints/check_m4.py
 python /milestones/checkpoints/check_m5.py
 ```
+
+## 6. Per-Milestone Checkpoint Telemetry (M1–M5 Standalone Retest, UTC)
+
+> **Data Source (`standalone_checkpoint_retest_2027-01-01`)**: Historical phase P3_LOCAL_VERIFICATION_AND_18_MUTANTS (2026-12-27T13:19:28Z..13:20:30Z, 62.0s) ran M1-M5 checkpoints together with baseline, verifier, and 18-mutant checks and cannot be split retroactively. Each checkpoint M1-M5 was therefore re-executed sequentially in isolation on 2027-01-01 (UTC) against a freshly seeded + solved workspace, with zero LLM calls (tokens_used=0), zero averaging, and zero artificial delays.
+
+| Milestone | Checkpoint Script | Start (UTC) | End (UTC) | Timezone | Deduplicated Wait (s) | Tokens Used | Data Source | Result |
+| :---: | :--- | :---: | :---: | :---: | :---: | :---: | :--- | :---: |
+| **M1** | `milestones/checkpoints/check_m1.py` | `2027-01-01T07:40:53.993Z` | `2027-01-01T07:40:55.331Z` | `UTC` | `1.338s` | `0` (no LLM) | `standalone_checkpoint_retest_2027-01-01` | **PASS** |
+| **M2** | `milestones/checkpoints/check_m2.py` | `2027-01-01T07:40:55.331Z` | `2027-01-01T07:40:56.352Z` | `UTC` | `1.021s` | `0` (no LLM) | `standalone_checkpoint_retest_2027-01-01` | **PASS** |
+| **M3** | `milestones/checkpoints/check_m3.py` | `2027-01-01T07:40:56.352Z` | `2027-01-01T07:40:57.340Z` | `UTC` | `0.987s` | `0` (no LLM) | `standalone_checkpoint_retest_2027-01-01` | **PASS** |
+| **M4** | `milestones/checkpoints/check_m4.py` | `2027-01-01T07:40:57.340Z` | `2027-01-01T07:40:58.358Z` | `UTC` | `1.018s` | `0` (no LLM) | `standalone_checkpoint_retest_2027-01-01` | **PASS** |
+| **M5** | `milestones/checkpoints/check_m5.py` | `2027-01-01T07:40:58.358Z` | `2027-01-01T07:40:59.486Z` | `UTC` | `1.128s` | `0` (no LLM) | `standalone_checkpoint_retest_2027-01-01` | **PASS** |
+| **Sum (M1–M5 sequential)** | `check_m1.py`–`check_m5.py` | `2027-01-01T07:40:53.993Z` | `2027-01-01T07:40:59.486Z` | `UTC` | **`5.492s`** | **`0`** | `standalone_checkpoint_retest_2027-01-01` | **5/5 PASS** |

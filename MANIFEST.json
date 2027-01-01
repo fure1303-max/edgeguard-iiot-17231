@@ -1,6 +1,6 @@
 {
   "schema_version": "2.0",
-  "generated_at": "2027-01-01T07:11:09.420Z",
+  "generated_at": "2027-01-01T07:41:52.071Z",
   "hash_algorithm": "sha256",
   "line_ending_policy": "text-lf-normalized",
   "metadata": {
@@ -40,9 +40,9 @@
     "custom": []
   },
   "file_count": 47,
-  "total_bytes": 250849,
-  "total_normalized_bytes": 250849,
-  "root_fingerprint": "2a5c3e2c2d57b7d959f6ee657c66328589a1e960f8789400df01bd25bd00f06d",
+  "total_bytes": 257691,
+  "total_normalized_bytes": 257417,
+  "root_fingerprint": "7065aad7435a4a3d814bd58e1f1391fa6bacee1c5d4dab90a7c471570a298911",
   "files": [
     {
       "path": ".github/workflows/verify-harbor.yml",
@@ -88,16 +88,16 @@
     },
     {
       "path": "audit/MODEL_TRIAL_REPORT.md",
-      "bytes": 5096,
-      "normalized_bytes": 5096,
-      "sha256": "154bba653f0bfb1209d44023dc6646fb2cc7b78e658ef72dd5a43f4aa99c1489",
+      "bytes": 5373,
+      "normalized_bytes": 5373,
+      "sha256": "4a20e1051a70d24abdff6db7174129652ec5823b9de0da6a39e38288359898cf",
       "mode": "text-lf"
     },
     {
       "path": "audit/trial_telemetry.json",
-      "bytes": 3964,
-      "normalized_bytes": 3964,
-      "sha256": "aa60e971c402d52a1f19aea7e4467553ebcc8b514ee1049f842401721211a43c",
+      "bytes": 5174,
+      "normalized_bytes": 5174,
+      "sha256": "b636935b76df744a5c4af8ea29334e4073d78ea1bc9aad473b1158c8e3bd472a",
       "mode": "text-lf"
     },
     {
@@ -214,9 +214,9 @@
     },
     {
       "path": "milestones/MILESTONES.md",
-      "bytes": 7221,
-      "normalized_bytes": 7221,
-      "sha256": "6f13cec36d5350d5246528a7c75b800acfdf8b5fa4acff11ea9655af91f96a64",
+      "bytes": 9277,
+      "normalized_bytes": 9192,
+      "sha256": "761134b8e7279c90f59a1fed3b1a734ae2ba9327acddec6a8561c7ec73be1218",
       "mode": "text-lf"
     },
     {
@@ -263,9 +263,9 @@
     },
     {
       "path": "milestones/telemetry_log.json",
-      "bytes": 5789,
-      "normalized_bytes": 5789,
-      "sha256": "1b2826aab26cd46d755e3ebfe4fc284ceefb22007e4d67d716a49c8f6283526c",
+      "bytes": 9088,
+      "normalized_bytes": 8899,
+      "sha256": "da4bd4a3b0e0c09e9501ade2b5857d0738f69eb03e68138c64d6d743f6774ecd",
       "mode": "text-lf"
     },
     {

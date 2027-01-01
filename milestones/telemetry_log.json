@@ -1,8 +1,8 @@
 {
-  "schema_version": "1.1",
+  "schema_version": "1.2",
   "task_id": "edgeguard-iiot-17231",
   "generated_at_utc": "2026-12-27T13:27:30Z",
-  "reconciled_at_utc": "2027-01-01T07:12:00Z",
+  "reconciled_at_utc": "2027-01-01T07:42:00Z",
   "accounting_methodology": {
     "measured_vs_estimated_rule": "All phase timestamps, durations, wait breakdowns, and blind-trial tokens are `measured` from immutable UTC logs. Authoring phase token counts (P1-P3) and `human_effort_estimate_hours` (9.5h) are explicitly labeled `estimate_only`.",
     "parallel_wait_rule": "Concurrent tool calls within a turn are merged by non-overlapping wall-clock interval union (never summed). Where LLM streaming of sibling write_file calls overlapped a parallel tool step (Turns 3 & 4), both the raw non-overlapping step union and strictly blocking post-stream wait are reported.",
@@ -108,5 +108,82 @@
     },
     "blind_trial_tokens": 105183,
     "authoring_and_verification_tokens_est": 67100
+  },
+  "milestone_checkpoint_telemetry": {
+    "schema": "per_milestone_checkpoint_telemetry_v1",
+    "retest_date_utc": "2027-01-01",
+    "timezone": "UTC",
+    "data_source": "standalone_checkpoint_retest_2027-01-01",
+    "methodology_note": "Historical phase P3_LOCAL_VERIFICATION_AND_18_MUTANTS (2026-12-27T13:19:28Z..13:20:30Z, 62.0s) ran M1-M5 checkpoints together with baseline, verifier, and 18-mutant checks and cannot be split retroactively. Each checkpoint M1-M5 was therefore re-executed sequentially in isolation on 2027-01-01 (UTC) against a freshly seeded + solved workspace, with zero LLM calls (tokens_used=0), zero averaging, and zero artificial delays.",
+    "total_sequential_wall_clock_sec": 5.492,
+    "total_deduplicated_wait_sec": 5.492,
+    "total_tokens_used": 0,
+    "milestones": [
+      {
+        "milestone_id": "M1",
+        "checkpoint_script": "milestones/checkpoints/check_m1.py",
+        "start_utc": "2027-01-01T07:40:53.993Z",
+        "end_utc": "2027-01-01T07:40:55.331Z",
+        "timezone": "UTC",
+        "wall_clock_sec": 1.338,
+        "deduplicated_wait_sec": 1.338,
+        "tokens_used": 0,
+        "model_invoked": false,
+        "data_source": "standalone_checkpoint_retest_2027-01-01",
+        "status": "PASS"
+      },
+      {
+        "milestone_id": "M2",
+        "checkpoint_script": "milestones/checkpoints/check_m2.py",
+        "start_utc": "2027-01-01T07:40:55.331Z",
+        "end_utc": "2027-01-01T07:40:56.352Z",
+        "timezone": "UTC",
+        "wall_clock_sec": 1.021,
+        "deduplicated_wait_sec": 1.021,
+        "tokens_used": 0,
+        "model_invoked": false,
+        "data_source": "standalone_checkpoint_retest_2027-01-01",
+        "status": "PASS"
+      },
+      {
+        "milestone_id": "M3",
+        "checkpoint_script": "milestones/checkpoints/check_m3.py",
+        "start_utc": "2027-01-01T07:40:56.352Z",
+        "end_utc": "2027-01-01T07:40:57.340Z",
+        "timezone": "UTC",
+        "wall_clock_sec": 0.987,
+        "deduplicated_wait_sec": 0.987,
+        "tokens_used": 0,
+        "model_invoked": false,
+        "data_source": "standalone_checkpoint_retest_2027-01-01",
+        "status": "PASS"
+      },
+      {
+        "milestone_id": "M4",
+        "checkpoint_script": "milestones/checkpoints/check_m4.py",
+        "start_utc": "2027-01-01T07:40:57.340Z",
+        "end_utc": "2027-01-01T07:40:58.358Z",
+        "timezone": "UTC",
+        "wall_clock_sec": 1.018,
+        "deduplicated_wait_sec": 1.018,
+        "tokens_used": 0,
+        "model_invoked": false,
+        "data_source": "standalone_checkpoint_retest_2027-01-01",
+        "status": "PASS"
+      },
+      {
+        "milestone_id": "M5",
+        "checkpoint_script": "milestones/checkpoints/check_m5.py",
+        "start_utc": "2027-01-01T07:40:58.358Z",
+        "end_utc": "2027-01-01T07:40:59.486Z",
+        "timezone": "UTC",
+        "wall_clock_sec": 1.128,
+        "deduplicated_wait_sec": 1.128,
+        "tokens_used": 0,
+        "model_invoked": false,
+        "data_source": "standalone_checkpoint_retest_2027-01-01",
+        "status": "PASS"
+      }
+    ]
   }
 }

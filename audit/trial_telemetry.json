@@ -16,11 +16,17 @@
     "raw_non_overlapping_tool_step_union_sec": 162.0,
     "pure_pre_tool_llm_sec": 203.0,
     "total_llm_thinking_and_streaming_sec": 346.0,
+    "strictly_blocking_wait_reconciliation": "19.0s total strictly blocking wait = 16.0s in command_and_batch_log (2.0s Turn 3 flush + 2.0s Turn 4 post-stream batch + 4.0s Turn 5 self-test + 8.0s Turn 7 final scan/cleanup) + 3.0s in non_batch_blocking_file_io_log (1.0s Turn 1 read tail + 1.0s Turn 2 parallel reads + 1.0s Turn 6 edit_file); equivalently 12.0s standalone commands (Steps 31 & 35) + 7.0s blocking file/flush I/O (Steps 11-13, 15-18, 20, 28/29, 33).",
     "command_and_batch_log": [
       {"step": 20, "start_utc": "2026-12-27T13:22:44Z", "end_utc": "2026-12-27T13:24:17Z", "span_sec": 93.0, "blocking_io_sec": 2.0, "overlap_with_llm_stream_sec": 91.0, "label": "Turn 3: 7 parallel write_file calls streamed during 42,033-token generation (not summed)"},
       {"step": 28, "start_utc": "2026-12-27T13:24:24Z", "end_utc": "2026-12-27T13:25:18Z", "span_sec": 54.0, "blocking_io_sec": 2.0, "overlap_with_llm_stream_sec": 52.0, "label": "Turn 4: security_baseline.py ran in parallel while LLM streamed 164-check self-test write_file (step 29)"},
       {"step": 31, "start_utc": "2026-12-27T13:25:23Z", "end_utc": "2026-12-27T13:25:27Z", "span_sec": 4.0, "blocking_io_sec": 4.0, "overlap_with_llm_stream_sec": 0.0, "label": "Turn 5: Standalone 164-check self-test suite execution"},
       {"step": 35, "start_utc": "2026-12-27T13:26:00Z", "end_utc": "2026-12-27T13:26:08Z", "span_sec": 8.0, "blocking_io_sec": 8.0, "overlap_with_llm_stream_sec": 0.0, "label": "Turn 7: Final baseline scan (0/5) + 164-check self-test + cleanup + end UTC"}
+    ],
+    "non_batch_blocking_file_io_log": [
+      {"steps": [11, 12, 13], "start_utc": "2026-12-27T13:20:03Z", "end_utc": "2026-12-27T13:20:04Z", "blocking_io_sec": 1.0, "label": "Turn 1 parallel read_file tail inside active window (merged non-overlapping union, not summed)"},
+      {"steps": [15, 16, 17, 18], "start_utc": "2026-12-27T13:20:15Z", "end_utc": "2026-12-27T13:20:16Z", "blocking_io_sec": 1.0, "label": "Turn 2 4 parallel workspace read_file calls (merged non-overlapping union, not summed)"},
+      {"steps": [33], "start_utc": "2026-12-27T13:25:53Z", "end_utc": "2026-12-27T13:25:54Z", "blocking_io_sec": 1.0, "label": "Turn 6 single edit_file on app/diagnostics.py (non-secret credential_inventory_summary redaction fix)"}
     ]
   },
   "full_subagent_session": {
